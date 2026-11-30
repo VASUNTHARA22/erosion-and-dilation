@@ -1,160 +1,143 @@
 # Implementation of Erosion and Dilation Using OpenCV
-
-## Aim
-
+# Aim
 To write a Python program using OpenCV to perform morphological operations such as Erosion and Dilation on an image.
 
 The program performs the following operations:
 
-- Image Erosion
-- Image Dilation
+Image Erosion
 
-## Software Used
+Image Dilation
 
-- Anaconda – Python 3.7
-- Jupyter Notebook / VS Code
-- OpenCV (cv2)
-- NumPy
-- Matplotlib
+# Software Used
+Anaconda – Python 3.7
 
-## Algorithm
+Jupyter Notebook / VS Code
 
-### Step 1:
+OpenCV (cv2)
 
+NumPy
+
+Matplotlib
+
+# Algorithm
+
+# Step 1:
 Import the required libraries: OpenCV, NumPy, and Matplotlib.
 
-### Step 2:
-
+# Step 2:
 Create a blank image using NumPy.
 
-### Step 3:
-
+# Step 3:
 Insert text onto the image using OpenCV's text drawing function.
 
-### Step 4:
-
+# Step 4:
 Display the original image.
 
-### Step 5:
-
+# Step 5:
 Create a structuring element (kernel) of suitable size.
 
-### Step 6: Image Erosion
+# Step 6: Image Erosion
+Apply the erosion operation using the created kernel.
+Remove pixels from the boundaries of foreground objects.
+Display the eroded image.
 
-- Apply the erosion operation using the created kernel.
-- Remove pixels from the boundaries of foreground objects.
-- Display the eroded image.
-
-### Step 7: Image Dilation
-
-- Apply the dilation operation using the same kernel.
-- Add pixels to the boundaries of foreground objects.
-- Display the dilated image.
-
-### Step 8:
-
+# Step 7: Image Dilation
+Apply the dilation operation using the same kernel.
+Add pixels to the boundaries of foreground objects.
+Display the dilated image.
+# Step 8:
 Compare the original, eroded, and dilated images.
 
-## Program
+Developed By
+Name: VASUNTHARA SAIS 
 
-## Developed By
+Register No: 212224230297
 
-**Name:** S VASUNTHARA SAI
-
-**Register No:** 212224230297
+# PROGRAMM
 
 ```
-
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Step 1: Create a black image
-image = np.zeros((500, 500, 3), dtype=np.uint8)
-
-# Step 2: Add text to the image
-font = cv2.FONT_HERSHEY_SIMPLEX
+image = np.zeros((300, 600), dtype=np.uint8)
 
 cv2.putText(
     image,
-    'VASUNTHARA SAI ',
-    (100, 250),
-    font,
-    1,
-    (255, 255, 255),
-    2,
-    cv2.LINE_AA
+    "EROSION AND DILATION",
+    (50, 160),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    1.2,
+    255,
+    3
 )
 
-# Step 3: Create a kernel
-kernel = np.ones((3, 3), np.uint8)
+kernel = np.ones((5, 5), np.uint8)
 
-# Step 4: Opening Operation (Erosion followed by Dilation)
-opened_image = cv2.morphologyEx(
-    image,
-    cv2.MORPH_OPEN,
-    kernel
-)
+eroded = cv2.erode(image, kernel, iterations=1)
 
-# Step 5: Closing Operation (Dilation followed by Erosion)
-closed_image = cv2.morphologyEx(
-    image,
-    cv2.MORPH_CLOSE,
-    kernel
-)
+dilated = cv2.dilate(image, kernel, iterations=1)
 
-# Step 6: Display all images
-plt.figure(figsize=(15, 5))
+plt.figure(figsize=(8, 4))
+plt.imshow(image, cmap="gray")
+plt.title("Input Image")
+plt.axis("off")
+plt.show()
+```
+# Erosion
+```
+plt.figure(figsize=(8, 4))
+plt.imshow(eroded, cmap="gray")
+plt.title("Eroded Image")
+plt.axis("off")
+plt.show()
+```
+# Dilation
+```
+plt.figure(figsize=(8, 4))
+plt.imshow(dilated, cmap="gray")
+plt.title("Dilated Image")
+plt.axis("off")
+plt.show()
+```
+# Comparison of all three
+```
+plt.figure(figsize=(12, 4))
 
 plt.subplot(1, 3, 1)
-plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
-plt.title("Original Image")
+plt.imshow(image, cmap="gray")
+plt.title("Input image")
 plt.axis("off")
 
 plt.subplot(1, 3, 2)
-plt.imshow(cv2.cvtColor(opened_image, cv2.COLOR_BGR2RGB))
-plt.title("Opening Operation")
+plt.imshow(eroded, cmap="gray")
+plt.title("Eroded image")
 plt.axis("off")
 
 plt.subplot(1, 3, 3)
-plt.imshow(cv2.cvtColor(closed_image, cv2.COLOR_BGR2RGB))
-plt.title("Closing Operation")
+plt.imshow(dilated, cmap="gray")
+plt.title("Dilated image")
 plt.axis("off")
 
-plt.tight_layout()
 plt.show()
-
-print("Morphological operations completed successfully!")
-
 ```
+# output:
 
-## Output
+# Input image:
 
-### Original Image
+<img width="549" height="297" alt="image" src="https://github.com/user-attachments/assets/eb89ac4a-e3a3-4379-a625-8947bf4bc831" />
 
-- A text image containing characters is displayed.
-- The image serves as the input for morphological processing.
-<img width="260" height="253" alt="image" src="https://github.com/user-attachments/assets/72703e30-c977-4026-961b-ae66e014f80e" />
+# erosion:
 
+<img width="578" height="282" alt="image" src="https://github.com/user-attachments/assets/82a1b2f1-4f33-4f32-b396-1a99ed908b82" />
 
-### Erosion
+# Dilation:
 
-- Original image is displayed.
-- Eroded image is displayed.
-- The thickness of the characters is reduced.
-- Object boundaries shrink inward.
-<img width="252" height="251" alt="image" src="https://github.com/user-attachments/assets/4f71f574-eb02-467d-9ac9-ee0808409521" />
+<img width="555" height="276" alt="image" src="https://github.com/user-attachments/assets/1d077862-4f06-4836-9cf8-f031719068e0" />
 
+# comparison of all three:
 
-### Dilation
+<img width="676" height="126" alt="image" src="https://github.com/user-attachments/assets/0f39dc78-5e36-4e75-b582-cf1c1e0ff3dd" />
 
-- Original image is displayed.
-- Dilated image is displayed.
-- The thickness of the characters increases.
-- Object boundaries expand outward.
-<img width="255" height="253" alt="image" src="https://github.com/user-attachments/assets/cb8dee9d-e641-4034-abd5-dd802ddaee22" />
-
-
-## Result
-
-Thus, the morphological operations **Erosion** and **Dilation** are successfully implemented using OpenCV.
+# Result:
+Thus, the morphological operations Erosion and Dilation are successfully implemented using OpenCV.
